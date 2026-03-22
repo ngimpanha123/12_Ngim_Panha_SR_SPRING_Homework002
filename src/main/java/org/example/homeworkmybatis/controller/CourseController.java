@@ -45,7 +45,7 @@ public class CourseController {
     public ResponseEntity<ApiResponse<Course>> getCourseById(
             @PathVariable("course-id") Long courseId) {
 
-        Course course = courseService.getInstructorByid(courseId);
+        Course course = courseService.getCourseByid(courseId);
 
         if (course == null) {
             ApiResponse<Course> response = ApiResponse.<Course>builder()
@@ -97,7 +97,7 @@ public class CourseController {
     @PutMapping("/{course-id}")
     public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable("course-id") Long courseId, @RequestBody CourseRequest request){
 
-        Course course = courseService.getInstructorByid(courseId);
+        Course course = courseService.getCourseByid(courseId);
 
         if (course == null){
             ApiResponse<Course> response = ApiResponse.<Course>builder().success(false).status(HttpStatus.NOT_FOUND).message("Course Not found").payload(null).timestamp(Instant.now()).build();
@@ -132,7 +132,7 @@ public class CourseController {
     @DeleteMapping("/{course-id}")
     public ResponseEntity<ApiResponse<Course>> deleteCourse(@PathVariable("course-id") Long courseId){
 
-        Course course = courseService.getInstructorByid(courseId);
+        Course course = courseService.getCourseByid(courseId);
 
         if (course == null){
             ApiResponse<Course> response = ApiResponse.<Course>builder().success(false).status(HttpStatus.NOT_FOUND).message("Course Not found").payload(null).timestamp(Instant.now()).build();

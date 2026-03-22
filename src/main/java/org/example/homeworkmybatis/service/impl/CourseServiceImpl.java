@@ -23,7 +23,7 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    public Course getInstructorByid(Long courseId) {
+    public Course getCourseByid(Long courseId) {
         return courseRepository.getCourseById(courseId);
     }
 

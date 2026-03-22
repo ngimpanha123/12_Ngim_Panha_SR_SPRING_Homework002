@@ -11,11 +11,13 @@ public interface CourseService {
 
     List<Course> getAllCourse(@PositiveOrZero Integer page, @PositiveOrZero Integer size);
 
-    Course getInstructorByid(Long instructorId);
+    Course getCourseByid(Long instructorId);
 
     Course registerCourse(CourseRequest request);
 
     Course updateCourse(Long courseId, CourseRequest request);
 
     Course deleteCourse(Long courseId);
+
+
 }
